@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Science Academy — জীববিদ্যা ও মানবকল্যাণ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f7f4;font-family:"Noto Sans Bengali","Noto Sans",Arial,sans-serif;color:#17201a}
+.app{max-width:760px;margin:auto;min-height:100vh}
+.header{background:linear-gradient(135deg,#5b21b6,#7c3aed);color:white;text-align:center;padding:22px 20px 18px;border-radius:0 0 20px 20px;box-shadow:0 5px 18px #0002}
+.brand{font-size:27px;font-weight:800;letter-spacing:.3px}.sir{font-size:13px;opacity:.9;margin-top:1px}
+.chapter{font-size:21px;font-weight:700;margin-top:14px}.series{font-size:13px;letter-spacing:1.5px;margin-top:4px;font-weight:700;opacity:.95}
+.card{background:#fff;margin:18px 12px;padding:20px;border-radius:18px;box-shadow:0 4px 18px #00000012}
+.topline{display:flex;justify-content:space-between;gap:10px;font-weight:700;color:#5b21b6;font-size:14px}
+.progress{height:8px;background:#e3eee7;border-radius:99px;margin:13px 0 20px;overflow:hidden}.bar{height:100%;background:#7c3aed;border-radius:99px;transition:.25s}
+.q{font-size:20px;font-weight:800;line-height:1.6;margin-bottom:16px}
+.opt{width:100%;text-align:left;border:2px solid #dfe8e1;background:#fbfdfb;padding:13px 14px;margin:8px 0;border-radius:12px;font-size:16px;cursor:pointer;transition:.15s}
+.opt:hover{border-color:#7c3aed;background:#faf7ff}.opt.correct{border-color:#168a49;background:#e7f7ed;color:#09652f}.opt.wrong{border-color:#d94343;background:#fdeaea;color:#9c1717}
+.opt:disabled{cursor:default}.tag{font-weight:800}.explain{margin-top:16px;padding:12px 14px;border-left:4px solid #7c3aed;background:#f2f8f4;border-radius:8px;line-height:1.55}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}.btn{border:0;border-radius:11px;padding:12px 18px;font-size:15px;font-weight:800;cursor:pointer}.prev{background:#e8eee9;color:#234}.next{background:#7c3aed;color:#fff}.btn:disabled{opacity:.45;cursor:not-allowed}
+.result{text-align:center}.score{font-size:44px;font-weight:900;color:#5b21b6;margin:12px 0}.result p{line-height:1.6}.restart{background:#5b21b6;color:white;border:0;padding:13px 24px;border-radius:12px;font-weight:800;cursor:pointer}
+.footer{text-align:center;color:#66756b;font-size:12px;padding:8px 20px 25px}
+@media(max-width:520px){.brand{font-size:23px}.chapter{font-size:19px}.q{font-size:18px}.card{margin:12px 8px;padding:16px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="header">
+  <div class="brand">SCIENCE ACADEMY</div>
+  <div class="sir">SUJOY SIR</div>
+  <div class="chapter">জীববিদ্যা ও মানবকল্যাণ</div>
+  <div class="series">TEST SERIES</div>
+</header>
+<main id="quiz"></main>
+<footer class="footer">SCIENCE ACADEMY</footer>
+</div>
+<script>
+const questionBank = [{"q": "সব অ্যান্টিবডি কোন ধরনের প্রোটিন?", "o": ["আলফা গ্লোবিউলিন", "আলফা প্রোটিন", "প্রোটিন নয়", "ডেল্টা প্রোটিন"], "a": "আলফা গ্লোবিউলিন", "e": "অ্যান্টিবডি রক্তের গ্লোবিউলিন শ্রেণির প্রোটিন।"}, {"q": "নিচের কোন রোগে দেহের স্বাভাবিক ইমিউনিটি নষ্ট হয়ে যায়?", "o": ["সিফিলিস", "গনোরিয়া", "AIDS", "হেপাটাইটিস-B"], "a": "AIDS", "e": "HIV সংক্রমণে রোগ প্রতিরোধ ক্ষমতা ধীরে ধীরে দুর্বল হয়ে যায়।"}, {"q": "টিকাকরণ সাধারণত কোন ধরনের অনাক্রম্যতা গড়ে তোলে?", "o": ["সক্রিয় অনাক্রম্যতা", "নিষ্ক্রিয় অনাক্রম্যতা", "প্রাকৃতিক অনাক্রম্যতা", "শুধু নিষ্ক্রিয় অনাক্রম্যতা"], "a": "সক্রিয় অনাক্রম্যতা", "e": "টিকার অ্যান্টিজেন শরীরকে নিজস্ব প্রতিরোধী প্রতিক্রিয়া গড়ে তুলতে উদ্দীপিত করে।"}, {"q": "কোন ভ্যাকসিন মুখ দিয়ে গ্রহণ করা হয়?", "o": ["DPT", "পোলিও", "TT", "BCG"], "a": "পোলিও", "e": "OPV বা Oral Polio Vaccine মুখ দিয়ে খাওয়ানো হয়।"}, {"q": "গুটি বসন্তের টিকা কে আবিষ্কার করেন?", "o": ["ফ্লেমিং", "পাস্তুর", "কখ", "জেনার"], "a": "জেনার", "e": "Edward Jenner গুটি বসন্তের টিকা উদ্ভাবনের জন্য বিখ্যাত।"}, {"q": "অ্যান্টিবডির দুটি ভারী ও দুটি হালকা চেনের মধ্যে সংযোগ কী দিয়ে হয়?", "o": ["পেপটাইড বন্ধন", "গ্লাইকোসাইডিক বন্ধন", "ডাইসালফাইড (S–S) বন্ধন", "হাইড্রোজেন বন্ধন"], "a": "ডাইসালফাইড (S–S) বন্ধন", "e": "অ্যান্টিবডির চেনগুলো ডাইসালফাইড বন্ধনের মাধ্যমে যুক্ত থাকে।"}, {"q": "সহজাত অনাক্রম্যতায় প্রধান ভূমিকা নেয় কোন শ্বেত রক্তকণিকা?", "o": ["নিউট্রোফিল", "B-cell", "T-cell", "অ্যান্টিবডি"], "a": "নিউট্রোফিল", "e": "নিউট্রোফিল সহজাত প্রতিরক্ষায় গুরুত্বপূর্ণ ফ্যাগোসাইটিক কোশ।"}, {"q": "রক্তে সাধারণত কোন অ্যান্টিবডি বেশি পরিমাণে থাকে?", "o": ["IgE", "IgG", "IgM", "IgA"], "a": "IgG", "e": "IgG রক্তের সিরামে সবচেয়ে বেশি পরিমাণে থাকা ইমিউনোগ্লোবিউলিন।"}, {"q": "ডিপথেরিয়া টক্সয়েড কীভাবে তৈরি করা হয়?", "o": ["মৃত ব্যাকটেরিয়ার কোশ থেকে নিঃসৃত বিষ দ্বারা", "জীবিত ব্যাকটেরিয়ার কোশ থেকে নিঃসৃত বিষ দ্বারা", "পুষ্টক দেহের অতিরিক্ত অনাক্রম্যতা দ্বারা", "ভাইরাস কর্তৃক নিঃসৃত বিষ দ্বারা"], "a": "মৃত ব্যাকটেরিয়ার কোশ থেকে নিঃসৃত বিষ দ্বারা", "e": "টক্সয়েড হলো ব্যাকটেরিয়ার টক্সিনকে নিষ্ক্রিয় করে তৈরি করা অ্যান্টিজেনিক পদার্থ।"}, {"q": "কোন অ্যান্টিবডি আকারে সবচেয়ে বড়?", "o": ["IgE", "IgM", "IgA", "IgD"], "a": "IgM", "e": "IgM সাধারণত পেন্টামার হিসেবে থাকে এবং আকারে সবচেয়ে বড় ইমিউনোগ্লোবিউলিন।"}, {"q": "ম্যালেরিয়া রোগে উচ্চ তাপমাত্রার প্রধান কারণ কোন পর্যায়ে পরজীবীর বিস্তার?", "o": ["রক্ত জালকের মধ্যে স্পোরোজোয়াইট প্রবেশ", "লোহিত কণিকা থেকে মেরোজোয়াইটের নির্গমন", "ক্রিপ্টোমেরোজোয়াইটের লোহিত কণিকায় প্রবেশ", "মেরোজোয়াইটের লোহিত কণিকায় প্রবেশ"], "a": "লোহিত কণিকা থেকে মেরোজোয়াইটের নির্গমন", "e": "সংক্রমিত RBC ফেটে মেরোজোয়াইট বের হওয়ার সময় জ্বরের আক্রমণ দেখা দেয়।"}, {"q": "ইমিউনোলজির জনক কে?", "o": ["Louis Pasteur", "Edward Jenner", "Ferdinand Kohn", "Robert Koch"], "a": "Edward Jenner", "e": "টিকাদানের পথিকৃৎ Edward Jenner-কে প্রচলিতভাবে immunology-এর জনক বলা হয়।"}, {"q": "যে ব্যাকটেরিয়ার জন্য যক্ষ্মা রোগ হয়, তা হল—", "o": ["Mycobacterium", "Streptococcus", "Pneumococcus", "Salmonella"], "a": "Mycobacterium", "e": "যক্ষ্মার প্রধান জীবাণু Mycobacterium tuberculosis।"}, {"q": "ভ্যাকসিনের ভিত্তি হিসেবে অর্জিত অনাক্রম্যতার কোন বৈশিষ্ট্যটি ধরা হয়?", "o": ["ভাইরাসসদৃশ", "মেমারি", "এ এবং বি উভয়ই", "স্পেসিফিসিটি"], "a": "এ এবং বি উভয়ই", "e": "অর্জিত অনাক্রম্যতায় নির্দিষ্টতা ও immunological memory গুরুত্বপূর্ণ বৈশিষ্ট্য।"}, {"q": "কোলস্ট্রামে কোন ধরনের অ্যান্টিবডি পর্যাপ্ত পরিমাণে থাকে?", "o": ["IgA", "IgM", "IgE", "কোনোটিই নয়"], "a": "IgA", "e": "কোলস্ট্রামে secretory IgA বেশি থাকে এবং শিশুর শ্লৈষ্মিক প্রতিরক্ষায় সাহায্য করে।"}, {"q": "নিউমোনিয়ায় ফুসফুসের অ্যালভিওলাইকে সংক্রমিত করার জন্য নিচের কোনটি দায়ী নয়?", "o": ["Haemophilus influenzae", "Plasmodium", "Salmonella typhi", "কোনোটিই নয়"], "a": "Plasmodium", "e": "Plasmodium ম্যালেরিয়ার জীবাণু; এটি নিউমোনিয়ার সাধারণ জীবাণু নয়।"}, {"q": "ডিপথেরিয়া রোগের একটি প্রধান উপসর্গ হল—", "o": ["জলাতঙ্ক", "জলবিয়োজন", "রক্তপাতযুক্ত মাড়ি", "গলা ব্যথা"], "a": "গলা ব্যথা", "e": "ডিপথেরিয়ায় গলা ব্যথা ও গলায় ধূসর আবরণসহ শ্বাসকষ্ট দেখা দিতে পারে।"}, {"q": "অ্যান্টিবডি হল একটি যৌগিক—", "o": ["প্রোটিওগ্লাইকান", "গ্লাইকোপ্রোটিন", "স্টেরয়েড", "লিপোপ্রোটিন"], "a": "গ্লাইকোপ্রোটিন", "e": "অ্যান্টিবডি হলো কার্বোহাইড্রেট অংশযুক্ত প্রোটিন, অর্থাৎ glycoprotein।"}, {"q": "হেপাটাইটিস-B-এর অপর নাম কী?", "o": ["ক্যাটারহাল জন্ডিস", "সিরাম জন্ডিস", "এপিডেমিক জন্ডিস", "কোনোটিই নয়"], "a": "সিরাম জন্ডিস", "e": "Hepatitis B-কে ঐতিহাসিকভাবে serum hepatitis-ও বলা হয়।"}, {"q": "অ্যান্টিজেন-অ্যান্টিবডি প্রতিক্রিয়ায় কোন ধরনের অ্যান্টিজেন শরীরে বাইরে থেকে প্রবেশ করে?", "o": ["এন্ডোজেনাস অ্যান্টিজেন", "এক্সোজেনাস অ্যান্টিজেন", "অটোঅ্যান্টিজেন", "নিষ্ক্রিয় অ্যান্টিজেন"], "a": "এক্সোজেনাস অ্যান্টিজেন", "e": "শরীরের বাইরে থেকে আসা অ্যান্টিজেনকে exogenous antigen বলা হয়।"}, {"q": "অ্যান্টিবডিতে মোট কতটি পলিপেপটাইড চেন থাকে?", "o": ["২টি", "৩টি", "৪টি", "৫টি"], "a": "৪টি", "e": "একটি অ্যান্টিবডিতে দুটি heavy chain এবং দুটি light chain থাকে।"}, {"q": "অ্যান্টিবডির উভয় চেনের অপেক্ষাকৃত অপরিবর্তনশীল অংশকে কী বলে?", "o": ["V-অঞ্চল", "C-অঞ্চল", "H-অঞ্চল", "A-অঞ্চল"], "a": "C-অঞ্চল", "e": "C-region বা constant region-এর অ্যামাইনো অ্যাসিডের ক্রম তুলনামূলকভাবে অপরিবর্তনশীল।"}, {"q": "ইমিউন রেসপন্স প্রধানত কত রকম?", "o": ["এক রকম", "দুই রকম", "তিন রকম", "চার রকম"], "a": "দুই রকম", "e": "প্রধানভাবে cell-mediated এবং humoral response—এই দুই ধরনের প্রতিরোধ প্রতিক্রিয়া আলোচনা করা হয়।"}, {"q": "DPT-এর পুরো নাম কী?", "o": ["Diphtheria, Pertussis and Tetanus", "Dengue, Pertussis and Tetanus", "Diphtheria, Polio and Tetanus", "Diphtheria, Pertussis and Typhoid"], "a": "Diphtheria, Pertussis and Tetanus", "e": "DPT টিকা ডিপথেরিয়া, পার্টুসিস ও টিটেনাসের বিরুদ্ধে সুরক্ষা দেয়।"}, {"q": "BCG-এর পুরো নাম কী?", "o": ["Bacillus Calmette–Guérin", "Bacterial Calmette–Guérin", "Bacillus Cholera–Guérin", "Bacillus Calmette–German"], "a": "Bacillus Calmette–Guérin", "e": "BCG-এর পূর্ণরূপ Bacillus Calmette–Guérin।"}, {"q": "OPV-এর পুরো নাম কী?", "o": ["Oral Polio Vaccine", "Oral Pneumonia Vaccine", "Official Polio Vaccine", "Oral Pertussis Vaccine"], "a": "Oral Polio Vaccine", "e": "OPV হলো মুখে খাওয়ানো পোলিও টিকা।"}, {"q": "MMR-এর পুরো নাম কী?", "o": ["Measles, Mumps and Rubella", "Malaria, Mumps and Rubella", "Measles, Malaria and Rabies", "Mumps, Measles and Rabies"], "a": "Measles, Mumps and Rubella", "e": "MMR টিকা measles, mumps ও rubella-এর বিরুদ্ধে ব্যবহৃত হয়।"}, {"q": "TT-এর পুরো নাম কী?", "o": ["Tetanus Toxoid", "Tetanus Treatment", "Typhoid Toxoid", "Tuberculosis Toxoid"], "a": "Tetanus Toxoid", "e": "TT হলো Tetanus Toxoid, যা টিটেনাস প্রতিরোধে ব্যবহৃত হয়।"}, {"q": "নিচের কোনটি ব্যাকটেরিয়াঘটিত রোগের উদাহরণ?", "o": ["ম্যালেরিয়া", "ডিপথেরিয়া", "ডেঙ্গু", "AIDS"], "a": "ডিপথেরিয়া", "e": "ডিপথেরিয়া Corynebacterium diphtheriae নামের ব্যাকটেরিয়ার কারণে হয়।"}, {"q": "নিচের কোনটি পরজীবীঘটিত রোগ?", "o": ["ম্যালেরিয়া", "ডিপথেরিয়া", "হেপাটাইটিস-B", "টিটেনাস"], "a": "ম্যালেরিয়া", "e": "ম্যালেরিয়া Plasmodium নামের প্রোটোজোয়া পরজীবীর কারণে হয়।"}, {"q": "লক-জ (Lock-jaw) কোন রোগের অপর নাম?", "o": ["ডিপথেরিয়া", "টিটেনাস", "ম্যালেরিয়া", "নিউমোনিয়া"], "a": "টিটেনাস", "e": "টিটেনাসে পেশির খিঁচুনি ও চোয়াল শক্ত হয়ে যাওয়ার কারণে lock-jaw নামটি ব্যবহৃত হয়।"}, {"q": "টিটেনাস রোগের জীবাণু কোনটি?", "o": ["Clostridium tetani", "Mycobacterium tuberculosis", "Corynebacterium diphtheriae", "Salmonella typhi"], "a": "Clostridium tetani", "e": "টিটেনাসের জীবাণু হলো Clostridium tetani।"}, {"q": "Mycobacterium tuberculosis কোন রোগের জীবাণু?", "o": ["যক্ষ্মা", "ডেঙ্গু", "ডিপথেরিয়া", "কলেরা"], "a": "যক্ষ্মা", "e": "Mycobacterium tuberculosis যক্ষ্মা বা tuberculosis সৃষ্টি করে।"}, {"q": "Hepatitis-B রোগের ভাইরাসের সংক্ষিপ্ত নাম কী?", "o": ["HIV", "HBV", "HAV", "HPV"], "a": "HBV", "e": "HBV-এর পূর্ণরূপ Hepatitis B Virus।"}, {"q": "অনাক্রম্যতায় অংশগ্রহণকারী একটি গুরুত্বপূর্ণ উৎসেচক কোনটি?", "o": ["অ্যামাইলেজ", "লাইসোজাইম", "পেপসিন", "লিপেজ"], "a": "লাইসোজাইম", "e": "Lysozyme কিছু জীবাণুর কোশপ্রাচীর ভাঙতে সাহায্য করে এবং সহজাত প্রতিরক্ষায় ভূমিকা রাখে।"}, {"q": "HIV-এর পুরো নাম কী?", "o": ["Human Immunodeficiency Virus", "Human Immune Virus", "Human Infection Virus", "Human Immunity Variant"], "a": "Human Immunodeficiency Virus", "e": "HIV-এর পূর্ণরূপ Human Immunodeficiency Virus।"}, {"q": "নিচের কোন জোড়াটি ভাইরাসঘটিত রোগের উদাহরণ?", "o": ["ডেঙ্গু ও AIDS", "ডিপথেরিয়া ও টিটেনাস", "যক্ষ্মা ও নিউমোনিয়া", "ম্যালেরিয়া ও আমাশয়"], "a": "ডেঙ্গু ও AIDS", "e": "ডেঙ্গু ভাইরাস এবং AIDS-এর কারণ HIV—দুটিই ভাইরাসজনিত রোগ।"}, {"q": "ডেঙ্গু ভাইরাসের প্রধান বাহক কোনটি?", "o": ["পুরুষ Anopheles মশা", "স্ত্রী Aedes মশা", "মাছি", "Culex মশা"], "a": "স্ত্রী Aedes মশা", "e": "ডেঙ্গুর প্রধান বাহক হলো স্ত্রী Aedes aegypti মশা।"}, {"q": "রোগজীবাণু বা বিজাতীয় পদার্থের বিরুদ্ধে প্রতিরোধ গড়ে তোলাকে কী বলে?", "o": ["পরিপাক", "অনাক্রম্যতা", "শ্বসন", "রক্তসঞ্চালন"], "a": "অনাক্রম্যতা", "e": "রোগজীবাণু ও বিদেশি পদার্থের বিরুদ্ধে প্রতিরোধ ক্ষমতাকে immunity বা অনাক্রম্যতা বলে।"}, {"q": "অ্যান্টিজেন প্রধানত কত প্রকার হিসেবে উল্লেখ করা হয়?", "o": ["এক প্রকার", "দুই প্রকার", "তিন প্রকার", "চার প্রকার"], "a": "দুই প্রকার", "e": "পাঠ্যবইয়ের শ্রেণিবিভাগে exogenous ও endogenous—এই দুই ধরনের antigen উল্লেখ করা হয়।"}, {"q": "নিচের কোনটি exogenous antigen-এর উদাহরণ?", "o": ["পরাগরেণু", "নিজের কোশের protein", "নিজের DNA", "নিজের RBC"], "a": "পরাগরেণু", "e": "পরাগরেণু শরীরের বাইরে থেকে প্রবেশ করে, তাই এটি exogenous antigen-এর উদাহরণ।"}, {"q": "নিচের কোনটি antigen-antibody সম্পর্কিত specificity বোঝায়?", "o": ["যে কোনো অ্যান্টিবডি যে কোনো অ্যান্টিজেনকে চিনবে", "নির্দিষ্ট অ্যান্টিবডি নির্দিষ্ট অ্যান্টিজেনকে চিনতে পারে", "অ্যান্টিবডি সবসময় জীবাণু হত্যা করে", "অ্যান্টিজেন কখনও প্রতিক্রিয়া করে না"], "a": "নির্দিষ্ট অ্যান্টিবডি নির্দিষ্ট অ্যান্টিজেনকে চিনতে পারে", "e": "অ্যান্টিজেন-অ্যান্টিবডি প্রতিক্রিয়ার একটি গুরুত্বপূর্ণ বৈশিষ্ট্য হলো specificity।"}, {"q": "কোন ইমিউনোগ্লোবিউলিন সাধারণত অ্যালার্জির সঙ্গে বেশি সম্পর্কিত?", "o": ["IgG", "IgA", "IgM", "IgE"], "a": "IgE", "e": "IgE মাস্ট সেলের সঙ্গে যুক্ত হয়ে অ্যালার্জিক প্রতিক্রিয়ায় গুরুত্বপূর্ণ ভূমিকা নেয়।"}, {"q": "কোন ইমিউনোগ্লোবিউলিন প্রাথমিক immune response-এ প্রথম দিকে বেশি দেখা যায়?", "o": ["IgM", "IgG", "IgA", "IgD"], "a": "IgM", "e": "প্রাথমিক প্রতিরোধ প্রতিক্রিয়ায় IgM সাধারণত প্রথম প্রধান অ্যান্টিবডি।"}, {"q": "শিশুর মিউকোসাল প্রতিরক্ষায় কোলস্ট্রামের কোন অ্যান্টিবডি গুরুত্বপূর্ণ?", "o": ["IgA", "IgD", "IgE", "IgM"], "a": "IgA", "e": "Secretory IgA কোলস্ট্রামে থাকে এবং শিশুর শ্লৈষ্মিক পৃষ্ঠে প্রতিরক্ষা দেয়।"}, {"q": "অ্যান্টিবডির হালকা চেনের সঙ্গে কোন চেন জোড়া তৈরি করে?", "o": ["আরেকটি হালকা চেন", "একটি ভারী চেন", "একটি RBC", "একটি অ্যান্টিজেন"], "a": "একটি ভারী চেন", "e": "একটি light chain একটি heavy chain-এর সঙ্গে যুক্ত হয়ে অ্যান্টিবডির অর্ধাংশ গঠন করে।"}, {"q": "অ্যান্টিবডির antigen-binding অংশ প্রধানত কোন অঞ্চলের সঙ্গে সম্পর্কিত?", "o": ["Variable region", "Constant region", "শুধু Fc region", "কোনোটিই নয়"], "a": "Variable region", "e": "অ্যান্টিজেনের সঙ্গে নির্দিষ্টভাবে যুক্ত হওয়ার জন্য variable region গুরুত্বপূর্ণ।"}, {"q": "নিচের কোনটি টিকা নয়, বরং একটি রোগের নাম?", "o": ["BCG", "DPT", "OPV", "AIDS"], "a": "AIDS", "e": "BCG, DPT ও OPV টিকার নাম/সংক্ষিপ্ত নাম; AIDS একটি রোগ।"}, {"q": "যক্ষ্মার প্রতিরোধে কোন টিকা ব্যবহৃত হয়?", "o": ["BCG", "MMR", "OPV", "DPT"], "a": "BCG", "e": "BCG টিকা যক্ষ্মা প্রতিরোধে ব্যবহৃত হয়।"}, {"q": "পোলিও প্রতিরোধে মুখে খাওয়ানো টিকা কোনটি?", "o": ["TT", "OPV", "BCG", "MMR"], "a": "OPV", "e": "OPV-এর পূর্ণরূপ Oral Polio Vaccine এবং এটি মুখে দেওয়া হয়।"}];
+const shuffle = arr => [...arr].sort(() => Math.random() - 0.5);
+let questions = shuffle(questionBank).map(x => ({...x, o: shuffle(x.o)}));
+let index = 0, score = 0, answered = false;
+
+function render(){
+  if(index >= questions.length){ return renderResult(); }
+  const q=questions[index];
+  const pct=(index/questions.length)*100;
+  const saved=q.userAnswer || null;
+  const isAnswered=!!saved;
+
+  document.getElementById("quiz").innerHTML=`
+  <section class="card">
+    <div class="topline"><span>Question ${index+1} / ${questions.length}</span><span>Score: ${score}</span></div>
+    <div class="progress"><div class="bar" style="width:${pct}%"></div></div>
+    <div class="q">${q.q}</div>
+    <div id="options">${q.o.map((o,i)=>`<button class="opt" data-value="${encodeURIComponent(o)}">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}</div>
+    <div id="feedback"></div>
+    <div class="nav">
+      <button class="btn prev" id="prev" ${index===0?"disabled":""}>← Previous</button>
+      <button class="btn next" id="next">${index===questions.length-1?"Finish":"Next →"}</button>
+    </div>
+  </section>`;
+
+  answered=isAnswered;
+
+  document.querySelectorAll(".opt").forEach(b=>{
+    const val=decodeURIComponent(b.dataset.value);
+    if(isAnswered){
+      b.disabled=true;
+      if(val===q.a)b.classList.add("correct");
+      if(val===saved && val!==q.a)b.classList.add("wrong");
+    } else {
+      b.addEventListener("click",()=>choose(b));
+    }
+  });
+
+  if(isAnswered){
+    const feedback=document.getElementById("feedback");
+    if(saved===q.a){
+      feedback.innerHTML=`<div class="explain"><span class="tag" style="color:#168a49">✓ সঠিক উত্তর</span><br>${q.e}</div>`;
+    }else{
+      feedback.innerHTML=`<div class="explain"><span class="tag" style="color:#d02d2d">✗ ভুল উত্তর</span><br><b>সঠিক উত্তর: ${q.a}</b><br>${q.e}</div>`;
+    }
+  }
+
+  document.getElementById("prev").onclick=()=>{
+    if(index>0){ index--; render(); }
+  };
+  document.getElementById("next").onclick=()=>{
+    if(!questions[index].userAnswer){
+      const f=document.getElementById("feedback");
+      f.innerHTML=`<div class="explain"><span class="tag" style="color:#b45309">⚠️ আগে একটি উত্তর নির্বাচন করুন</span></div>`;
+      return;
+    }
+    index++;
+    render();
+  };
+}
+
+function choose(btn){
+  if(answered)return;
+
+  const q=questions[index];
+  const selected=decodeURIComponent(btn.dataset.value);
+
+  // Save the answer permanently for this quiz session.
+  q.userAnswer=selected;
+  answered=true;
+
+  if(selected===q.a) score++;
+
+  document.querySelectorAll(".opt").forEach(b=>{
+    const val=decodeURIComponent(b.dataset.value);
+    b.disabled=true;
+    if(val===q.a)b.classList.add("correct");
+    if(val===selected && val!==q.a)b.classList.add("wrong");
+  });
+
+  if(selected===q.a){
+    document.getElementById("feedback").innerHTML=
+      `<div class="explain"><span class="tag" style="color:#168a49">✓ সঠিক উত্তর</span><br>${q.e}</div>`;
+  }else{
+    document.getElementById("feedback").innerHTML=
+      `<div class="explain"><span class="tag" style="color:#d02d2d">✗ ভুল উত্তর</span><br><b>সঠিক উত্তর: ${q.a}</b><br>${q.e}</div>`;
+  }
+
+  document.querySelector(".topline span:last-child").textContent=`Score: ${score}`;
+}
+
+function renderResult(){
+ const percent=Math.round(score/questions.length*100);
+ document.getElementById("quiz").innerHTML=`<section class="card result">
+   <h2>🎉 Test Completed</h2>
+   <div class="score">${score} / ${questions.length}</div>
+   <h3>${percent}%</h3>
+   <p>জীববিদ্যা ও মানবকল্যাণ — Test Series সম্পন্ন হয়েছে।</p>
+   <button class="restart" onclick="showThanks()">Continue →</button>
+ </section>`;
+}
+
+function showThanks(){
+ document.getElementById("quiz").innerHTML=`<section class="card result">
+   <h2>🌿 বিশেষ ধন্যবাদ</h2>
+   <p>এই Test-এ অংশগ্রহণ করার জন্য আপনাকে আন্তরিক ধন্যবাদ।</p>
+   <p>আপনার নিয়মিত অনুশীলনই আপনার সাফল্যের সবচেয়ে বড় শক্তি।</p>
+   <p><b>আরও Practice Test, প্রশ্ন ও ব্যাখ্যার জন্য<br>SCIENCE ACADEMY-এর সঙ্গে যুক্ত থাকুন।</b></p>
+   <p>আপনার আগামী দিনের প্রস্তুতির জন্য রইল অনেক শুভেচ্ছা। ❤️</p>
+   <p><b>SUJOY SIR</b></p>
+   <button class="restart" onclick="location.reload()">↻ আবার পরীক্ষা দিন</button>
+ </section>`;
+}
+
+render();
+</script>
+</body>
+</html>
